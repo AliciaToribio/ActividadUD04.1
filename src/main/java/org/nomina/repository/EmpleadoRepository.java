@@ -1,14 +1,26 @@
-package dao;
+package org.nomina.repository;
 
-import conexion.Conexion;
-import model.Empleado;
-import model.Nomina;
+import org.nomina.model.entities.Empleado;
+import org.nomina.model.entities.Nomina;
+import org.springframework.stereotype.Repository;
 
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmpleadoDAO {
+@Repository
+public class EmpleadoRepository {
+
+    private final DataSource dataSource;
+
+    /**
+     *
+     * @param dataSource
+     */
+    public EmpleadoRepository(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     /**
      * Muestra todos los empleados que se encuentren en la base de datos
@@ -58,7 +70,7 @@ public class EmpleadoDAO {
      */
     public boolean editar(Empleado e) throws SQLException {
         String sqlEmpleado = "UPDATE empleados SET nombre=?, sexo=?, categoria=?, anyos=? WHERE dni=?";
-        String sqlNominaUpdate = "UPDATE nominas SET sueldo=? WHERE empleado=?";
+        String sqlNominaUpdate = "UPDATE nominas SET sueldo=? WHERE dni=?";
 
         double sueldo = Nomina.sueldo(e);
 
@@ -105,6 +117,6 @@ public class EmpleadoDAO {
      * @throws SQLException
      */
     private Connection obtenerConexion() throws SQLException {
-        return Conexion.getConnection();
+        return dataSource.getConnection();
     }
 }

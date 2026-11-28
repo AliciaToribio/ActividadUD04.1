@@ -4,13 +4,13 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Empleado a editar</title>
+<title>Mostrar salario</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
- <h1>Empleado a editar</h1>
- <form action="empresa" method="get">
-  <input type="hidden" name="opcion" value="buscarEditar">
+ <h1>Empleado a mostrar salario</h1>
+ <form action="${pageContext.request.contextPath}/salario" method="get">
+  <input type="hidden" name="opcion" value="buscarSalario">
   <table border="1">
    <tr>
     <td>DNI:</td>
@@ -20,6 +20,6 @@
   </br>
   <input type="submit" value="Buscar">
  </form>
- <p><a href="index.jsp">Volver</a></p>
+ <p><a href="${pageContext.request.contextPath}/index.jsp">Volver</a></p>
 </body>
 </html>

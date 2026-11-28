@@ -1,4 +1,4 @@
-package model;
+package org.nomina.model.entities;
 
 /**
  * Representa a un empleado de la empresa que tiene una categoría profesional y unos años de antigüedad

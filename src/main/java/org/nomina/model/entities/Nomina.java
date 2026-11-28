@@ -1,4 +1,4 @@
-package model;
+package org.nomina.model.entities;
 
 /**
  * Clase para calcular la nómina de los empleados

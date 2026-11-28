@@ -1,4 +1,4 @@
-package model;
+package org.nomina.model.entities;
 /**
  *
  * Representa a una persona con nombre, DNI y sexo
